@@ -131,7 +131,7 @@ async function main() {
         STEPS.find(step=>step.title===title).run(t).catch(error=>{window.__demoError=error.message}).finally(()=>{window.__demoDone=true});
       };
     `);
-    record('Last-week chapter is registered', await evaluate('samestateTourFeatures.titles.length===21 && STEPS.length===46'));
+    record('Last-week chapter is registered', await evaluate('samestateTourFeatures.titles.length===21 && STEPS.length===48'));
     await evaluate(`__runDemoStep('Run all checks')`); await until('samestateChecks.running');
     record('Pause and Skip remain usable during demo checks', await evaluate(`!$('#tour').inert && !$('#skip').disabled && !$('#tourpause').disabled`));
     await evaluate('endTour(false)'); await until('!samestateTourFeatures.active && !samestateChecks.running && __demoDone');

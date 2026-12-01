@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Keep plugin and extension release versions together
+      - name: Keep app, plugin and extension release versions together
         env:
           SAMESTATE_VERSION_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node tools/check-versions.mjs

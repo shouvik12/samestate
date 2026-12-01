@@ -314,6 +314,20 @@ window.samestateDemoNarration = Object.freeze({
       "speech": "Compare sites. Compare sites puts whole device walls side by side, each with its own address bar. Here the overview is next to the pricing page, with linked scrolling."
     },
     {
+      "title": "Comparison viewports",
+      "caption": "Each column has its own viewport, here Desktop beside Responsive. Switching to the device wall and back keeps both choices. They also survive reload in this tab. New tabs start on All devices.",
+      "file": "comparison-viewports.mp3",
+      "duration": 15.22,
+      "speech": "Comparison viewports. Each column has its own viewport, here Desktop beside Responsive. Switching to the device wall and back keeps both choices. They also survive reload in this tab. New tabs start on All devices."
+    },
+    {
+      "title": "Reset comparison viewports",
+      "caption": "Reset viewports returns every comparison column to All devices, keeping both addresses. The reset is saved for this tab only; other tabs keep their choices.",
+      "file": "reset-comparison-viewports.mp3",
+      "duration": 12.842,
+      "speech": "Reset comparison viewports. Reset viewports returns every comparison column to All devices, keeping both addresses. The reset is saved for this tab only; other tabs keep their choices."
+    },
+    {
       "title": "Screenshot and Record",
       "caption": "Screenshot, Full page and Overview support PNG, JPEG and PDF. Auto screenshots have a pace; recordings have a frame rate and split into 10 MB parts. Choose a save folder when capturing.",
       "file": "screenshot-and-record.mp3",
@@ -339,5 +353,5 @@ window.samestateDemoNarration = Object.freeze({
       "extensionSpeech": "That is the tour. Keep exploring the sample site, or type your own address in the bar at the top. The Claude Code plugin runs these checks while you code."
     }
   ],
-  "build": "8fa5bc6f6186ecc7"
+  "build": "37004f2154d58cd2"
 });

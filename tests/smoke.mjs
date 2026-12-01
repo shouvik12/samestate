@@ -207,6 +207,8 @@ const PROBE = `(() => {
       const pages = sitePanels.map(site => site.url?.pathname.split('/').pop()), screens = sitePanels.map(site => siteScreens(site).length);
       return [sitesMode && pages.join() === 'index.html,pricing.html' && screens.join() === '7,7', 'columns: ' + pages.join(' + ') + ', screens: ' + screens.join(' + ')];
     },
+    'Comparison viewports': () => [sitesMode && sitePanels.map(site => site.picker.value).join() === 'desktop,responsive' && sitePanels.map(site => site.url?.pathname.split('/').pop()).join() === 'index.html,pricing.html', 'Desktop and Responsive retained after returning from the device wall'],
+    'Reset comparison viewports': () => [sitesMode && sitePanels.every(site => site.picker.value === 'wall') && sitePanels.map(site => site.url?.pathname.split('/').pop()).join() === 'index.html,pricing.html' && sitePanels.every(site => siteScreens(site).length === 7), 'both columns reset to All devices with their addresses kept'],
     'Screenshot and Record': () => {
       const ids = ['#screenshot', '#record', '#auto-shots', '#shot-rate', '#shot-unit', '#record-rate'];
       return [ids.every(id => document.querySelector(id)), 'capture controls present: ' + ids.filter(id => document.querySelector(id)).length + ' of ' + ids.length];
