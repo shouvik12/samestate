@@ -989,6 +989,30 @@ async function followRedirect(message) {
 const sitePanels = [];
 let sitesMode = false;
 let siteLayoutMode = 'grid', wallModeBeforeSites = 'grid';
+const siteViewportKey = 'samestate.compareViewports';
+const restoredSiteViewports = readSiteViewports();
+
+function readSiteViewports() {
+  try {
+    const navigation = performance.getEntriesByType('navigation')[0]?.type;
+    // New and duplicated tabs can inherit sessionStorage. Only an explicit reload restores the choices.
+    if (navigation !== 'reload') {
+      sessionStorage.removeItem(siteViewportKey);
+      return [];
+    }
+    const values = JSON.parse(sessionStorage.getItem(siteViewportKey) || '[]');
+    return Array.isArray(values) ? values.map(value =>
+      value === 'wall' || value === 'responsive' || DEVICES.some(d => d.id === value) ? value : 'wall') : [];
+  } catch { return []; }
+}
+
+function rememberSiteViewports() {
+  try { sessionStorage.setItem(siteViewportKey, JSON.stringify(sitePanels.map(site => site.picker.value))); } catch {}
+}
+
+addEventListener('pagehide', () => {
+  if (sitePanels.length && !tourRunning && !window.samestateTourFeatures?.active) rememberSiteViewports();
+});
 
 function copySiteDevice(d, site) {
   const { id, name, w, h, kind, os, frame, scale, notch, physical, slot } = d;
@@ -1014,6 +1038,7 @@ function toggleDevice(d, selected) {
 
 function updateSiteTools() {
   if (!sitesMode) return;
+  $('#reset-viewports').disabled = !sitePanels.length;
   wallRevision++;
   findings = []; lastScan = null;
   refreshDevicePicker();
@@ -1147,7 +1172,7 @@ async function openSite(site, url, alreadyAllowed = false) {
   }
 }
 
-function addSite(url) {
+function addSite(url, viewport = 'wall') {
   const el = $('#site-panel-template').content.firstElementChild.cloneNode(true);
   const site = {
     el, input: el.querySelector('.site-url'), picker: el.querySelector('.site-preset'),
@@ -1177,15 +1202,17 @@ function addSite(url) {
     [site.singleDevice, ...site.devices].forEach(removeFrame);
     el.remove();
     sitePanels.splice(sitePanels.indexOf(site), 1);
+    rememberSiteViewports();
     register(null, site).catch(() => {});
     updateSiteTools();
     (sitePanels.at(-1)?.input || $('#add-site')).focus();
   });
-  site.picker.addEventListener('change', () => { fitSite(site); updateSiteTools(); });
+  site.picker.addEventListener('change', () => { rememberSiteViewports(); fitSite(site); updateSiteTools(); });
   site.preview.addEventListener('scroll', () => syncSiteScroll(site));
   site.observer = new ResizeObserver(() => fitSite(site));
   site.observer.observe(site.preview);
   fillSiteDevices(site);
+  site.picker.value = viewport;
   sitePanels.push(site);
   $('#site-columns').append(el);
   openSite(site, url, true);
@@ -1216,17 +1243,33 @@ function setSitesMode(enabled) {
   $('#sites-toggle').setAttribute('aria-pressed', String(enabled));
   $('#site-workspace').hidden = !enabled;
   $('#add-site').hidden = !enabled;
+  $('#reset-viewports').hidden = !enabled;
   for (const selector of ['#canvas', '#wall-scroll', '#open']) {
     $(selector).hidden = enabled;
   }
   refreshViews();
   refreshDevicePicker();
   workspaceScreens().filter(d => d.ready).forEach(configure);
-  if (enabled && !sitePanels.length) { addSite(initialSite()); addSite(initialSite()); }
+  if (enabled && !sitePanels.length) {
+    const viewports = restoredSiteViewports.length ? restoredSiteViewports.splice(0) : ['wall', 'wall'];
+    for (const viewport of viewports) addSite(initialSite(), viewport);
+  }
+  $('#reset-viewports').disabled = !sitePanels.length;
 }
 
 $('#sites-toggle').addEventListener('click', () => { endTour(false); setSitesMode(!sitesMode); });
-$('#add-site').addEventListener('click', () => addSite(sitePanels[0]?.url || initialSite()).input.focus());
+$('#add-site').addEventListener('click', () => {
+  addSite(sitePanels[0]?.url || initialSite()).input.focus();
+  rememberSiteViewports();
+});
+$('#reset-viewports').addEventListener('click', () => {
+  for (const site of sitePanels) {
+    site.picker.value = 'wall';
+    fitSite(site);
+  }
+  rememberSiteViewports();
+  updateSiteTools();
+});
 
 /* ------------------------------ preview themes ------------------------------ */
 const themeTarget = $('#theme-target');

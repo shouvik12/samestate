@@ -2109,6 +2109,14 @@ window.samestateFeatureHelpNarration = Object.freeze({
       "speech": "Add comparison site. Add another website column to the current side-by-side comparison."
     },
     {
+      "key": "#reset-viewports",
+      "title": "Reset viewports",
+      "caption": "Set every comparison column to All devices. Each column remembers its viewport in this tab, including after reload. A new tab starts with All devices.",
+      "file": "help-abb31657a3fd50.mp3",
+      "duration": 12.127,
+      "speech": "Reset viewports. Set every comparison column to All devices. Each column remembers its viewport in this tab, including after reload. A new tab starts with All devices."
+    },
+    {
       "key": "#watch",
       "title": "Watch the demo",
       "caption": "Start the guided walkthrough on the bundled sample website.",
@@ -3829,5 +3837,5 @@ window.samestateFeatureHelpNarration = Object.freeze({
       "speech": "Feature help. Open the help browser from the question-mark icon in the top bar. Search for a feature, button or section, choose its explanation, and press Hear explanation for natural voice guidance."
     }
   ],
-  "build": "fdcc069c1d1b6014"
+  "build": "4810b16de1b34a17"
 });
