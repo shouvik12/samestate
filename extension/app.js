@@ -1007,6 +1007,7 @@ function readSiteViewports() {
 }
 
 function rememberSiteViewports() {
+  if (tourRunning || window.samestateTourFeatures?.active) return;
   try { sessionStorage.setItem(siteViewportKey, JSON.stringify(sitePanels.map(site => site.picker.value))); } catch {}
 }
 
@@ -1688,8 +1689,29 @@ function tourCompare() {
   setPageSteps(false);
   setSitesMode(true);
   while (sitePanels.length < 2) addSite(DEMO_URL);
+  for (const site of sitePanels) {
+    site.picker.value = 'wall';
+    fitSite(site);
+  }
   if (sitePanels[0].url?.href !== DEMO_URL.href) openSite(sitePanels[0], DEMO_URL, true);
   openSite(sitePanels[1], new URL('pricing.html', DEMO_URL), true);
+}
+
+async function tourSiteViewports(t) {
+  for (const [index, viewport] of [[0, 'desktop'], [1, 'responsive']]) {
+    const site = sitePanels[index];
+    if (!site || !await t.click(() => site.picker)) return;
+    site.picker.value = viewport;
+    site.picker.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!await t.nap(500)) return;
+  }
+  if (!await t.click('#sites-toggle')) return;
+  setSitesMode(false);
+  if (!await t.nap(650) || !await t.click('#sites-toggle')) return;
+  setSitesMode(true);
+  if (await t.until(() => workspaceScreens().length && workspaceScreens().every(d => d.ready))) {
+    t.focus(() => sitePanels[1]?.picker, 'below');
+  }
 }
 
 // One step: `at` is what the ring and the message attach to, `run` moves the pointer and does the work.
@@ -1869,6 +1891,22 @@ const STEPS = [
       if (!await t.click('#sites-toggle')) return;
       tourCompare();
       if (await t.nap(900)) t.focus(() => sitePanels[1]?.el.querySelector('.site-address'), 'below');
+    }
+  },
+  {
+    title: 'Comparison viewports', at: () => sitePanels[0]?.picker, side: 'below', wait: 4000,
+    text: 'Each column has its own viewport, here <b>Desktop</b> beside <b>Responsive</b>. Switching to the device wall and back keeps both choices. They also survive reload in this tab. New tabs start on <b>All devices</b>.',
+    run: tourSiteViewports
+  },
+  {
+    title: 'Reset comparison viewports', at: '#reset-viewports', side: 'below', wait: 3600,
+    text: '<b>Reset viewports</b> returns every comparison column to <b>All devices</b>, keeping both addresses. The reset is saved for this tab only; other tabs keep their choices.',
+    run: async t => {
+      if (!await t.click('#reset-viewports')) return;
+      $('#reset-viewports').click();
+      if (await t.until(() => workspaceScreens().length && workspaceScreens().every(d => d.ready))) {
+        t.focus(() => sitePanels[1]?.picker, 'below');
+      }
     }
   },
   {

@@ -123,6 +123,17 @@ async function main() {
     record('Direct jump prepares Outline before showing focus order',await evaluate(`!$('#pane-outline').hidden && samestateOutline.get().data.focus.length>0 && active().some(d=>d.outlineState?.focus)`));
     await jump('Human review and combined results');
     record('Direct jump produces real combined results with pending reviews',await evaluate(`samestateChecks.get().results.some(r=>!r.manual) && samestateChecks.get().results.filter(r=>r.manual).every(r=>r.status==='review') && !$('#tour').inert`));
+    await evaluate('endTour(false)');await until('!samestateTourFeatures.active');
+    await evaluate(`setSitesMode(true);sitePanels[0].picker.value='responsive';sitePanels[1].picker.value='iphone';rememberSiteViewports();setSitesMode(false);window.__savedCompareViewports=sessionStorage.getItem(siteViewportKey)`);
+    await jump('Comparison viewports');
+    record('Viewport step keeps Desktop and Responsive after switching views',await evaluate(`sitesMode && sitePanels.map(site=>site.picker.value).join()==='desktop,responsive'`));
+    record('Demo viewport changes leave the saved tab choices untouched',await evaluate('sessionStorage.getItem(siteViewportKey)===__savedCompareViewports'));
+    await evaluate(`window.__compareDemoUrls=sitePanels.map(site=>site.url.href);$('#tour-next').click()`);await ready('Reset comparison viewports');
+    record('Next demonstrates Reset with every address preserved',await evaluate(`sitePanels.every((site,i)=>site.picker.value==='wall' && site.url.href===__compareDemoUrls[i]) && sessionStorage.getItem(siteViewportKey)===__savedCompareViewports`));
+    await jump('Reset comparison viewports');
+    record('Direct jump prepares and resets the viewport scene',await evaluate(`sitesMode && sitePanels.length===2 && sitePanels.every(site=>site.picker.value==='wall')`));
+    await evaluate('endTour(false)');await until('!samestateTourFeatures.active');
+    record('Leaving the demo restores each live comparison viewport',await evaluate(`sitePanels.map(site=>site.picker.value).join()==='responsive,iphone' && sessionStorage.getItem(siteViewportKey)===__savedCompareViewports`));
     if(process.env.TOUR_NAV_SCREENSHOT){const shot=await page.send('Page.captureScreenshot',{format:'png'});writeFileSync(process.env.TOUR_NAV_SCREENSHOT,Buffer.from(shot.data,'base64'));}
     await jump('Search every tool');
     record('Navigation stays usable in a native modal',await evaluate(`$('#command-bar').open && $('#tour').parentNode.id==='command-bar' && !$('#tour-next').disabled`));

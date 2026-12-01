@@ -4,8 +4,10 @@
 <p align="center"><b>Test your site on every screen size at once, and see what breaks.</b><br>
 Click once on any device. Every phone, tablet and desktop follows to the same state, even when the layouts are completely different.</p>
 
+The current app version appears beside **Samestate** in the header, in both the extension and the hosted demo.
+
 <p align="center">·
-  <a href="https://shouvik12.github.io/samestate/"><b>Try the 46-step voiced demo</b></a> ·
+  <a href="https://shouvik12.github.io/samestate/"><b>Try the 48-step voiced demo</b></a> ·
   <a href="https://shouvik12.github.io/samestate/media/samestate-promo.mp4?v=20261120-plugin">Watch the 30s video</a> (<a href="https://shouvik12.github.io/samestate/media/samestate-promo-mobile.mp4?v=20261120-plugin">mobile</a>) ·
   <a href="https://chromewebstore.google.com/detail/samestate/fclklobjcdojompoloogenjhgijlkpha"><b>Add to Chrome</b></a> ·
   <a href="#use-it-from-chatgpt-desktop-and-codex">Use with ChatGPT</a> ·
@@ -82,7 +84,7 @@ that are too small, text that disappears.
 
 | Narrated demo & carousel | Clean theme option |
 |---|---|
-| ![46-step demo with Previous, Resume, Mute and Next controls](docs/media/screenshot-tour.png?v=20261120-plugin) | ![Clean Green interface and preview theme selected in the theme drawer](docs/media/screenshot-theme.png?v=20261120-plugin) |
+| ![Guided demo with Previous, Resume, Mute and Next controls](docs/media/screenshot-tour.png?v=20261120-plugin) | ![Clean Green interface and preview theme selected in the theme drawer](docs/media/screenshot-theme.png?v=20261120-plugin) |
 | Jump between steps, pause and mute. Each step has natural AI narration. | Zinc is the default dark theme; Clean Green is available for the interface and previews. |
 
 ## What it does
@@ -169,15 +171,15 @@ Click the Samestate icon on any page to open that page on every screen, in a new
 your Chrome sign-ins, so a page you are signed in to stays signed in (turn off **Use my sign-ins** to preview signed
 out). The first time you open a site, press Enter and grant Chrome access to it. Clicked anywhere else, the icon
 opens Samestate on the bundled sample site; to preview another site, enter its address. The **Demo** button plays a guided demo (it opens with a short intro: the logo and what Samestate is for) on a
-sample site with 46 guided stops. Alongside sync, annotations, layout, Page steps and Compare sites, it now shows
+sample site with 48 guided stops. Alongside sync, annotations, layout, Page steps and Compare sites, it now shows
 fix previews and baselines, accessibility and page-weight reports, width sweeps, screen settings, breakpoints,
 debug tools and simulators, grids and design overlays, forms and typing sync, tool search, Meta and Console,
 outline and measurements, saved test replay, optional AI setup, grouped checks with human reviews, capture formats
-and workspace sharing. It demonstrates Clean Green and the Zinc night palette too.
+and workspace sharing. Comparison viewports and Reset viewports now have their own stops, showing independent sizes, remembered choices, and a reset confined to the current tab. It demonstrates Clean Green and the Zinc night palette too.
 
 Use **Previous / Next**, the **step picker**, or **Left / Right arrows** while focused in the demo controls to move through the walkthrough. You can also swipe across the demo bar. Manual navigation holds the selected step; **Resume** returns to automatic playback. Backward moves and jumps prepare the scene for the selected step.
 
-All 46 stops have bundled **natural AI voice narration**. **Mute / Unmute** sits beside **Pause** and remembers your choice. Pause and Resume control the narrator too; step navigation stops the previous clip, and autoplay waits for the current explanation to finish. The voice is on by default. The [live demo](https://shouvik12.github.io/samestate/) opens on the intro with a **Start demo** button: browsers only play sound after a click, so starting the demo with one means the narration is heard from the first word (**Skip demo and explore** goes straight to the app). The button in the demo bar only ever reads **Mute** or **Unmute**. Playback needs no API key or voice-service connection.
+All 48 stops have bundled **natural AI voice narration**. **Mute / Unmute** sits beside **Pause** and remembers your choice. Pause and Resume control the narrator too; step navigation stops the previous clip, and autoplay waits for the current explanation to finish. The voice is on by default. The [live demo](https://shouvik12.github.io/samestate/) opens on the intro with a **Start demo** button: browsers only play sound after a click, so starting the demo with one means the narration is heard from the first word (**Skip demo and explore** goes straight to the app). The button in the demo bar only ever reads **Mute** or **Unmute**. Playback needs no API key or voice-service connection.
 
 **Hover a button or feature to reveal its small ? icon.** The icon also appears on keyboard focus. Click **?** to read the explanation, then choose **Hear explanation** to listen; hovering alone does not open the explanation. Individual icons stay hidden when unused, while the **? in the top bar** remains visible for searchable help. Help clicks leave the underlying action and settings untouched, including in dialogs and changing reports. **F1** opens help for a focused control, and **Esc** closes it; arrow keys move between help shortcuts. Voice starts on demand and pauses a running demo until the explanation finishes. Field values, API keys, notes and preview-page content are not used to generate explanations.
 
@@ -396,7 +398,7 @@ Install it as a Claude Code plugin from this repository:
 /plugin install samestate@samestate
 ```
 
-Existing installations can run `claude plugin update samestate@samestate` and restart Claude Code to load the **0.2.2** plugin.
+Existing installations can run `claude plugin update samestate@samestate` and restart Claude Code to load the **0.2.3** plugin.
 
 Or add only the MCP server from a checkout:
 
@@ -551,7 +553,7 @@ store/            Chrome Web Store listing text and images; tools/store-assets.m
 
 The MCP server reuses the extension rather than reimplementing it: like `tools/samestate-ci.mjs`, it loads `extension/` unpacked in headless Chrome with site access granted, opens `app.html?open=<url>`, selects screens and calls `detect()`, the Run all checks button and the per-screen layout. Element selectors are built inside each screen's frame from the paths the agent reports. See [`mcp/README.md`](mcp/README.md).
 
-Run the smoke test with Node 22 or later and Chrome installed: `node tests/smoke.mjs`. It needs no packages, plays all 46 demo steps, and runs on every push and pull request to `main`. `node tests/tool-search.mjs` checks the lookup, ranking, keyboard navigation, availability, discoverability and field-value exclusions. `node tests/outline.mjs` checks outlines, measurements, overlays, safe picking and privacy. `node tests/checks.mjs` checks the grouped UI workflow, review decisions, exports, missing measurements and cancellation. `node tests/testrun.mjs` checks test runs in the extension, with a stand-in for the AI service, and needs no key. `node tests/mcp.mjs` checks the MCP server over its stdio protocol against the sample site.
+Run the smoke test with Node 22 or later and Chrome installed: `node tests/smoke.mjs`. It needs no packages, plays all 48 demo steps, and runs on every push and pull request to `main`. `node tests/tool-search.mjs` checks the lookup, ranking, keyboard navigation, availability, discoverability and field-value exclusions. `node tests/outline.mjs` checks outlines, measurements, overlays, safe picking and privacy. `node tests/checks.mjs` checks the grouped UI workflow, review decisions, exports, missing measurements and cancellation. `node tests/testrun.mjs` checks test runs in the extension, with a stand-in for the AI service, and needs no key. `node tests/mcp.mjs` checks the MCP server over its stdio protocol against the sample site.
 
 `node tests/tour-navigation.mjs` checks Previous/Next, direct jumps, keyboard navigation, swipes, interrupted work and saved preferences against the live demo scenes. `node tests/tour-cleanup.mjs` checks that Skip and manual tool takeover restore the tester’s previous state.
 
@@ -629,6 +631,8 @@ Each change has a file in [`changelogs/`](changelogs/) with the details. Commit 
 
 | Date | Commit time | Commits | Feature / Update |
 |------|-------------|---------|------------------|
+| **2026-12-02** | 02:59:20 +09:00 | `8d94d59` | **App version label** · Show the release beside Samestate in both builds, synchronize it from the extension manifest, and enforce matching app, demo and plugin versions in CI ([details](changelogs/CHANGELOG-app-version-label.md)) |
+| **2026-12-02** | 02:59:20 +09:00 | `8d94d59` | **Demo comparison viewports** · Two narrated stops demonstrate independent viewport choices, view switching, and Reset viewports while preserving the user’s saved choices ([details](changelogs/CHANGELOG-demo-comparison-viewports.md)) |
 | **2026-12-02** | 02:17:59 +09:00 | `b7d7f8b` | **Compare sites viewport memory** · Keep each column's viewport after reload in the current tab, start new tabs on All devices, and reset every column with one button ([details](changelogs/CHANGELOG-compare-viewport-memory.md)) |
 | **2026-11-26** | 18:45:54 +09:00 | `9ac7b58` | **Plugin updates** · Plugin version 0.2.0 matches the extension, with CI enforcing matching versions and a version change when bundled code changes ([details](changelogs/CHANGELOG-plugin-version-sync.md)) |
 | **2026-11-26** | 18:45:54 +09:00 | `9ac7b58` | **Plugin test-account sign-in** · Restore a project session file or complete login in an isolated Chrome window before checking protected pages ([details](changelogs/CHANGELOG-plugin-sign-in.md)) |
