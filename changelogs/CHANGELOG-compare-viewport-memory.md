@@ -1,5 +1,7 @@
 # Compare sites viewport memory
 
+Feature commit: [`b7d7f8b`](https://github.com/shouvik12/samestate/commit/b7d7f8b), committed on **2026-12-02 at 02:17:59 +09:00**.
+
 - Remembered each comparison column's viewport in the current browser tab, including after reload.
 - Started new and duplicated tabs with All devices.
 - Added Reset viewports beside Add site to reset every open comparison column.
@@ -63,4 +65,4 @@ Compare sites resumes the current tab's viewport choices after reload and provid
 | `tests/compare-viewports.mjs` | +215 | Browser regression checks |
 | `.github/workflows/smoke-test.yml` | +3 | Run viewport checks in CI |
 | `README.md`, `mcp/README.md` | +5 −2 | Usage and release notes |
-| `changelogs/CHANGELOG-compare-viewport-memory.md` | +66 | Change details |
+| `changelogs/CHANGELOG-compare-viewport-memory.md` | +68 | Change details |

@@ -629,7 +629,7 @@ Each change has a file in [`changelogs/`](changelogs/) with the details. Commit 
 
 | Date | Commit time | Commits | Feature / Update |
 |------|-------------|---------|------------------|
-| **2026-12-02** | | | **Compare sites viewport memory** · Keep each column's viewport after reload in the current tab, start new tabs on All devices, and reset every column with one button ([details](changelogs/CHANGELOG-compare-viewport-memory.md)) |
+| **2026-12-02** | 02:17:59 +09:00 | `b7d7f8b` | **Compare sites viewport memory** · Keep each column's viewport after reload in the current tab, start new tabs on All devices, and reset every column with one button ([details](changelogs/CHANGELOG-compare-viewport-memory.md)) |
 | **2026-11-26** | 18:45:54 +09:00 | `9ac7b58` | **Plugin updates** · Plugin version 0.2.0 matches the extension, with CI enforcing matching versions and a version change when bundled code changes ([details](changelogs/CHANGELOG-plugin-version-sync.md)) |
 | **2026-11-26** | 18:45:54 +09:00 | `9ac7b58` | **Plugin test-account sign-in** · Restore a project session file or complete login in an isolated Chrome window before checking protected pages ([details](changelogs/CHANGELOG-plugin-sign-in.md)) |
 | **2026-11-24** | | | **Buttons that remove themselves** · Clicking a cookie banner's Accept, an item's Remove or a control the page redraws now reaches every screen again, and the Sync log says when a form button stays on one screen ([details](changelogs/CHANGELOG-removed-button-sync.md)) |
