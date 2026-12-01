@@ -1581,6 +1581,12 @@
       "file": "help-b240601d96e903.mp3"
     },
     {
+      "key": "#reset-viewports",
+      "title": "Reset viewports",
+      "caption": "Set every comparison column to All devices. Each column remembers its viewport in this tab, including after reload. A new tab starts with All devices.",
+      "file": "help-abb31657a3fd50.mp3"
+    },
+    {
       "key": "#watch",
       "title": "Watch the demo",
       "caption": "Start the guided walkthrough on the bundled sample website.",

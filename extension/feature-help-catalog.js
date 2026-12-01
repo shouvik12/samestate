@@ -20,6 +20,7 @@
     ['ui-theme','Interface theme','Choose the appearance of Samestate itself. Preview-page palettes are configured separately in the Theme section.'],
     ['sites-toggle','Compare sites','Place separate websites or pages in side-by-side columns, each with its own address and preview wall.'],
     ['add-site','Add comparison site','Add another website column to the current side-by-side comparison.'],
+    ['reset-viewports','Reset viewports','Set every comparison column to All devices. Each column remembers its viewport in this tab, including after reload. A new tab starts with All devices.'],
     ['demo','Guided demo','Explore all 46 guided steps with natural AI narration, Previous and Next controls, and direct step selection.'],
     ['watch','Watch the demo','Start the guided walkthrough on the bundled sample website.'],
     ['own','Use your own site','Open your own website in the installed Chrome extension to inspect it across devices.'],

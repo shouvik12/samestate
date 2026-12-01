@@ -224,6 +224,8 @@ Click **Compare sites** in the toolbar. Two device walls open side by side, with
 
 Click **Compare sites** again to return to the device wall. The open site columns, devices, and page steps stay loaded when you switch. Chrome asks for access when you open a new site. The hosted demo starts both walls on its bundled home page.
 
+Each column keeps its viewport choice in the current tab, including after reload. A new Samestate tab starts with **All devices**. Click **Reset viewports**, beside **+ Add site**, to return every comparison column to **All devices**.
+
 Scroll outside the webpages to move the site walls up or down together. Use the sidebar to select devices, change the layout, or capture the visible comparison. Sync and difference reports work within each site's device previews. The **Page steps** control opens the journey view on the device wall.
 
 ## Annotate previews
@@ -394,7 +396,7 @@ Install it as a Claude Code plugin from this repository:
 /plugin install samestate@samestate
 ```
 
-Existing installations can run `claude plugin update samestate@samestate` and restart Claude Code to load the **0.2.0** plugin.
+Existing installations can run `claude plugin update samestate@samestate` and restart Claude Code to load the **0.2.2** plugin.
 
 Or add only the MCP server from a checkout:
 
@@ -627,6 +629,7 @@ Each change has a file in [`changelogs/`](changelogs/) with the details. Commit 
 
 | Date | Commit time | Commits | Feature / Update |
 |------|-------------|---------|------------------|
+| **2026-12-02** | 02:17:59 +09:00 | `b7d7f8b` | **Compare sites viewport memory** · Keep each column's viewport after reload in the current tab, start new tabs on All devices, and reset every column with one button ([details](changelogs/CHANGELOG-compare-viewport-memory.md)) |
 | **2026-11-26** | 18:45:54 +09:00 | `9ac7b58` | **Plugin updates** · Plugin version 0.2.0 matches the extension, with CI enforcing matching versions and a version change when bundled code changes ([details](changelogs/CHANGELOG-plugin-version-sync.md)) |
 | **2026-11-26** | 18:45:54 +09:00 | `9ac7b58` | **Plugin test-account sign-in** · Restore a project session file or complete login in an isolated Chrome window before checking protected pages ([details](changelogs/CHANGELOG-plugin-sign-in.md)) |
 | **2026-11-24** | | | **Buttons that remove themselves** · Clicking a cookie banner's Accept, an item's Remove or a control the page redraws now reaches every screen again, and the Sync log says when a form button stays on one screen ([details](changelogs/CHANGELOG-removed-button-sync.md)) |
