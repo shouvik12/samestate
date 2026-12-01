@@ -11,6 +11,8 @@
 
 ## Summary
 
+Feature commit: [`8d94d59`](https://github.com/shouvik12/samestate/commit/8d94d59), committed on **2026-12-02 at 02:59:20 +09:00**.
+
 Users can see the release they are running in the app header. The version synchronization command and existing CI check keep the extension, plugin, and hosted demo consistent.
 
 ---

@@ -13,6 +13,8 @@
 
 ## Summary
 
+Feature commit: [`8d94d59`](https://github.com/shouvik12/samestate/commit/8d94d59), committed on **2026-12-02 at 02:59:20 +09:00**.
+
 The guided demo now shows the comparison viewport controls through two real UI scenes. It demonstrates view switching and reset without replacing the user's saved viewport choices.
 
 ---
