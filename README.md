@@ -631,7 +631,7 @@ Each change has a file in [`changelogs/`](changelogs/) with the details. Commit 
 
 | Date | Commit time | Commits | Feature / Update |
 |------|-------------|---------|------------------|
-| **2026-12-31** | — | — | **Plugin preview size** · Checks wait for every preview to have a size, so a cold start no longer reports 0 issues on a page that has some ([details](changelogs/CHANGELOG-plugin-preview-size.md)) |
+| **2026-12-31** | 11:06:11 +09:00 | `1a5724b` | **Plugin preview size** · Checks wait for every preview to have a size, so a cold start no longer reports 0 issues on a page that has some ([details](changelogs/CHANGELOG-plugin-preview-size.md)) |
 | **2026-12-31** | 10:41:42 +09:00 | `2a461e3` | **Plugin saved sign-in** · Restoring a test-account session no longer leaves the extension's service worker paused, which stopped pages from opening ([details](changelogs/CHANGELOG-plugin-chrome-session.md)) |
 | **2026-12-31** | 10:41:42 +09:00 | `2a461e3` | **Plugin closed window** · Closing the Samestate Chrome window during a call gives a clear error, and the next call opens a new one ([details](changelogs/CHANGELOG-plugin-chrome-session.md)) |
 | **2026-12-31** | 10:41:42 +09:00 | `2a461e3` | **Plugin Chrome shutdown** · Closing or restarting the plugin's Chrome no longer waits for its crash handler or updater ([details](changelogs/CHANGELOG-plugin-chrome-session.md)) |
