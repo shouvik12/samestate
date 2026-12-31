@@ -6,6 +6,7 @@
 - Explained that viewport choices survive reload within a tab, new tabs start on All devices, and Reset affects only the current tab.
 - Fixed: demo actions no longer overwrite saved comparison viewport choices, and leaving the demo restores the prior live selections.
 - Updated the step picker, help narration, and documentation for the 48-stop walkthrough.
+- Fixed: the start screen in both builds and the Chrome Web Store listing text now say 48 narrated steps, not 46.
 - Advanced the extension and plugin versions together to 0.2.3.
 - Added browser assertions for both demo scenes, direct jumps, reset, and restoration of saved choices.
 
