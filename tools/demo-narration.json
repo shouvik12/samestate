@@ -224,6 +224,16 @@
       "file": "compare-sites.mp3"
     },
     {
+      "title": "Comparison viewports",
+      "caption": "Each column has its own viewport, here Desktop beside Responsive. Switching to the device wall and back keeps both choices. They also survive reload in this tab. New tabs start on All devices.",
+      "file": "comparison-viewports.mp3"
+    },
+    {
+      "title": "Reset comparison viewports",
+      "caption": "Reset viewports returns every comparison column to All devices, keeping both addresses. The reset is saved for this tab only; other tabs keep their choices.",
+      "file": "reset-comparison-viewports.mp3"
+    },
+    {
       "title": "Screenshot and Record",
       "caption": "Screenshot, Full page and Overview support PNG, JPEG and PDF. Auto screenshots have a pace; recordings have a frame rate and split into 10 MB parts. Choose a save folder when capturing.",
       "file": "screenshot-and-record.mp3"

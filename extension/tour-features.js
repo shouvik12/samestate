@@ -28,6 +28,7 @@
       groups: [...$('#checks-groups').querySelectorAll('input')].map(el => [el, el.checked]),
       groupStorage: read('samestate.checkGroups'), aiOpen: $('#test-ai').open, baseline: null,
       findIndex, findSelector, findStatus: $('#find-status').textContent,
+      viewports: new Map(sitePanels.map(site => [site, site.picker.value])), pendingViewports: [...restoredSiteViewports],
       ref: $('#ref').value, sharedDevice: sharedDeviceId, panelHidden: $('#panel').hidden, sweep: false, reset: null
     };
     clearEffects();
@@ -76,6 +77,10 @@
       for (const d of connectedScreens()) if (d.ready) post(d, 'find', { rid: crypto.randomUUID(), selector: findSelector, index: findIndex });
       consoleEntries.delete('info|' + message); renderConsole();
       $('#panel').hidden = state.panelHidden;
+      for (const [index, site] of sitePanels.entries()) {
+        site.picker.value = state.viewports.get(site) || state.pendingViewports[index] || 'wall';
+        fitSite(site);
+      }
       saved = null;
     })();
     return state.reset;
@@ -321,8 +326,9 @@
       sharedDeviceId = 'iphone'; await tourPageSteps(p);
     } else if (title === 'Page steps') {
       sharedDeviceId = 'iphone';
-    } else if (title === 'Screenshot and Record') {
+    } else if (['Comparison viewports', 'Reset comparison viewports', 'Screenshot and Record'].includes(title)) {
       tourCompare(); await t.until(() => workspaceScreens().length && workspaceScreens().every(d => d.ready));
+      if (title === 'Reset comparison viewports') await tourSiteViewports(p);
     } else if (title === 'Keyboard order and landmarks') {
       showTab('outline', { fromTour: true }); await t.until(() => !!window.samestateOutline.get().data);
     } else if (title === 'Optional AI test writing') {

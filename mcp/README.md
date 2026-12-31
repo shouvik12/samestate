@@ -38,7 +38,7 @@ As a Claude Code plugin (adds the server and the `/samestate:check` skill):
 /plugin install samestate@samestate
 ```
 
-For an existing installation, run `claude plugin update samestate@samestate` and restart Claude Code. The plugin and extension share release version **0.2.2**.
+For an existing installation, run `claude plugin update samestate@samestate` and restart Claude Code. The plugin and extension share release version **0.2.3**.
 
 ### Local MCP server only
 

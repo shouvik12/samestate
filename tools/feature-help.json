@@ -89,7 +89,7 @@
     {
       "key": "#demo",
       "title": "Guided demo",
-      "caption": "Explore all 46 guided steps with natural AI narration, Previous and Next controls, and direct step selection.",
+      "caption": "Explore all 48 guided steps with natural AI narration, Previous and Next controls, and direct step selection.",
       "file": "help-3b2801f2d94dc9.mp3"
     },
     {
@@ -1673,7 +1673,7 @@
     {
       "key": "#tour-step",
       "title": "Choose demo step",
-      "caption": "Jump directly to any of the 46 guided steps. Samestate prepares that feature’s scene and holds it after the explanation.",
+      "caption": "Jump directly to any of the 48 guided steps. Samestate prepares that feature’s scene and holds it after the explanation.",
       "file": "help-697e04fe7df12c.mp3"
     },
     {
@@ -1709,7 +1709,7 @@
     {
       "key": "#tour-intro-play",
       "title": "Start the demo",
-      "caption": "Start the 46-step guided demo with narration. Starting it with a click also lets the browser play the voice from the first word.",
+      "caption": "Start the 48-step guided demo with narration. Starting it with a click also lets the browser play the voice from the first word.",
       "file": "help-58102843ab14c6.mp3"
     },
     {

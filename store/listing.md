@@ -43,7 +43,7 @@ WHAT ELSE IS IN IT
 • Screenshots, full-page captures and recordings of the device wall
 • Test runs: record a journey once and replay it on every screen
 • 83 device presets, plus your own, with phone and tablet identity
-• A 46-step narrated demo, and voice help on every control
+• A 48-step narrated demo, and voice help on every control
 
 ALSO FOR AI CODING
 The same checks work from Claude Code: the Samestate plugin lets Claude open your page on every screen size, read the report with the exact CSS selector of each element, look at screenshots, fix the layout and check again. It runs on your computer and works with localhost. Install it with /plugin marketplace add shouvik12/samestate.

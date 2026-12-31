@@ -343,6 +343,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .tag.muted,.tag.blocked,.tag.no-video,.tag.unavailable{background:var(--raise);color:var(--warn)}
 .navbtns{align-items:center}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.2px;color:var(--text);text-decoration:none;margin:0 14px 0 4px}
+.app-version{flex:none;white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
 .logo{display:inline-flex;align-items:flex-end;gap:2px;height:15px}
 .logo i{display:block;border:1.6px solid var(--acc);border-radius:2px;width:13px;height:10px}
 .logo i:nth-child(2){width:8px;height:14px;border-color:var(--ok)}.logo i:nth-child(3){width:5px;height:9px;border-color:var(--warn)}

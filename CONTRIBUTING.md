@@ -51,7 +51,17 @@ node tools/readme-media.mjs
 
 The first command generates the original music if needed and mixes eight natural AI explanations into the 30-second soundtrack. The recorder prepares each real app state before recording it, so loading time does not consume a scene. It checks measured elements and pending human reviews before producing H.264/AAC video. `portrait` is also accepted by the recorder for a separate vertical export.
 
-Inspect the PNGs in `docs/media/` and the scene captures in `promo/out/`. Check the final video’s sound, 30-second duration and captions before committing. The 15-second GIF is intentionally silent; README links open the narrated video or the 46-step interactive demo. Both public MP4 filenames are refreshed together to preserve existing links.
+Inspect the PNGs in `docs/media/` and the scene captures in `promo/out/`. Check the final video’s sound, 30-second duration and captions before committing. The 15-second GIF is intentionally silent; README links open the narrated video or the 48-step interactive demo. Both public MP4 filenames are refreshed together to preserve existing links.
+
+## Release versions
+
+The current version appears beside **Samestate** in the app header, including the hosted demo. Use `extension/manifest.json` as the release version source. After increasing it, run:
+
+```sh
+node tools/check-versions.mjs --write
+```
+
+This synchronizes the Claude Code plugin and both app version labels. Commit the synchronized files together. CI runs the same command without `--write` and fails if any version differs or bundled plugin changes lack a version increase.
 
 ## Pull requests
 

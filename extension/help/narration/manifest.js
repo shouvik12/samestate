@@ -119,10 +119,10 @@ window.samestateFeatureHelpNarration = Object.freeze({
     {
       "key": "#demo",
       "title": "Guided demo",
-      "caption": "Explore all 46 guided steps with natural AI narration, Previous and Next controls, and direct step selection.",
+      "caption": "Explore all 48 guided steps with natural AI narration, Previous and Next controls, and direct step selection.",
       "file": "help-3b2801f2d94dc9.mp3",
-      "duration": 9.215,
-      "speech": "Guided demo. Explore all 46 guided steps with natural A I narration, Previous and Next controls, and direct step selection."
+      "duration": 9.13,
+      "speech": "Guided demo. Explore all 48 guided steps with natural A I narration, Previous and Next controls, and direct step selection."
     },
     {
       "key": "#find-breakpoints",
@@ -2231,10 +2231,10 @@ window.samestateFeatureHelpNarration = Object.freeze({
     {
       "key": "#tour-step",
       "title": "Choose demo step",
-      "caption": "Jump directly to any of the 46 guided steps. Samestate prepares that feature’s scene and holds it after the explanation.",
+      "caption": "Jump directly to any of the 48 guided steps. Samestate prepares that feature’s scene and holds it after the explanation.",
       "file": "help-697e04fe7df12c.mp3",
-      "duration": 10.016,
-      "speech": "Choose demo step. Jump directly to any of the 46 guided steps. Same state prepares that feature’s scene and holds it after the explanation."
+      "duration": 9.919,
+      "speech": "Choose demo step. Jump directly to any of the 48 guided steps. Same state prepares that feature’s scene and holds it after the explanation."
     },
     {
       "key": "#tour-prev",
@@ -2279,10 +2279,10 @@ window.samestateFeatureHelpNarration = Object.freeze({
     {
       "key": "#tour-intro-play",
       "title": "Start the demo",
-      "caption": "Start the 46-step guided demo with narration. Starting it with a click also lets the browser play the voice from the first word.",
+      "caption": "Start the 48-step guided demo with narration. Starting it with a click also lets the browser play the voice from the first word.",
       "file": "help-58102843ab14c6.mp3",
-      "duration": 9.237,
-      "speech": "Start the demo. Start the 46-step guided demo with narration. Starting it with a click also lets the browser play the voice from the first word."
+      "duration": 9.429,
+      "speech": "Start the demo. Start the 48-step guided demo with narration. Starting it with a click also lets the browser play the voice from the first word."
     },
     {
       "key": "#tour-intro-explore",
@@ -3837,5 +3837,5 @@ window.samestateFeatureHelpNarration = Object.freeze({
       "speech": "Feature help. Open the help browser from the question-mark icon in the top bar. Search for a feature, button or section, choose its explanation, and press Hear explanation for natural voice guidance."
     }
   ],
-  "build": "4810b16de1b34a17"
+  "build": "2b99ac4441b4b57e"
 });
