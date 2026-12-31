@@ -35,7 +35,7 @@ Three faults in how the MCP server drives its private Chrome made sign-in checks
 ## Testing
 - `node tests/mcp.mjs` on macOS with Chrome 159: **39/39**, once as is (it opens login windows) and twice in copies changed to run the login flow headless
 - The four new checks fail on `main` at `f39baf1` and pass with the fix
-- Not confirmed: the "Login URL completion" check that fails on GitHub Actions. Its timing there does not match the faults above, and that failure was not reproduced on macOS. The check now prints its reason
+- Not fixed by these changes: the "Login URL completion" check that fails on GitHub Actions. It now prints its reason, which led to the separate fix in [CHANGELOG-plugin-preview-size.md](CHANGELOG-plugin-preview-size.md)
 
 ---
 

@@ -263,6 +263,7 @@ export class Samestate{
    await this.evaluate(`(()=>{const ref=document.querySelector('#ref');ref.value=${JSON.stringify(reference)};ref.dispatchEvent(new Event('change',{bubbles:true}));})()`);
   }
   await this.until('active().length&&active().every(d=>d.ready)',30000,400);
+  await this.waitForSizes();
   await this.wait(1200); // the page's own resize and font loading settle, as in the app's delayed first scan
   if(auth.mode){
    const pages=await this.evaluate('Promise.all(active().filter(d=>d.ready).map(screenAddress)).then(pages=>pages.map(page=>page&&({origin:page.origin,pathname:page.pathname})))');
@@ -274,14 +275,34 @@ export class Samestate{
   return this.evaluate(`({url:previewUrl,reference:document.querySelector('#ref').value,screens:active().map(d=>({id:d.id,name:screenName(d),width:d.w,height:d.h,ready:!!d.ready}))})`);
  }
 
+ // The DevTools session of one screen's page, or undefined when the page is not in a frame process of its own.
+ async frameOf(deviceId){
+  const {result}=await this.send('Runtime.evaluate',{expression:`active().find(d=>d.id===${JSON.stringify(deviceId)})?.iframe`},this.session);
+  if(!result?.objectId)return;
+  const {node}=await this.send('DOM.describeNode',{objectId:result.objectId},this.session);
+  return this.frames.get(node.frameId);
+ }
+
+ // Just after a cold start Chrome can load a page before giving its screen a size. Everything on it then measures
+ // 0×0 and counts as hidden, so a scan would find no problems on a page that has some.
+ async waitForSizes(timeout=20000){
+  const end=Date.now()+timeout;
+  for(const id of await this.evaluate('active().filter(d=>d.ready).map(d=>d.id)')){
+   const frame=await this.frameOf(id);
+   while(frame){
+    const reply=await this.send('Runtime.evaluate',{expression:'innerWidth>0&&innerHeight>0',returnByValue:true},frame);
+    if(reply.result?.value)break;
+    if(Date.now()>end)throw Error('Chrome did not lay out the previews in time, so they could not be measured. Run the tool again.');
+    await this.wait(250);
+   }
+  }
+ }
+
  // Element paths on one screen → CSS selectors, read inside that screen's frame. Empty when the frame can't be reached.
  async selectors(deviceId,paths){
   if(!paths.length)return {};
   try{
-   const {result}=await this.send('Runtime.evaluate',{expression:`active().find(d=>d.id===${JSON.stringify(deviceId)})?.iframe`},this.session);
-   if(!result?.objectId)return {};
-   const {node}=await this.send('DOM.describeNode',{objectId:result.objectId},this.session);
-   const frame=this.frames.get(node.frameId);
+   const frame=await this.frameOf(deviceId);
    if(!frame)return {};
    const reply=await this.send('Runtime.evaluate',{expression:`(${SELECTORS})(${JSON.stringify(paths)})`,returnByValue:true},frame);
    return reply.result?.value||{};

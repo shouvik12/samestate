@@ -236,6 +236,17 @@ try {
     check('Says so when the Chrome window is closed during a call', /window was closed/.test(closed), /window was closed/.test(closed) ? '' : closed);
     const reopened = await app.differences(origin + '/account', { devices: ['iphone'], sign_in: { state_file: stateFile } }).then(result => result.findings.some(f => f.elements.includes('#account-only')), error => error.message);
     check('The next call opens a new window and signs in again', reopened === true, reopened === true ? '' : String(reopened));
+    // Chrome can load a preview before giving it a size, mostly on a cold start. Hold the size back for three seconds.
+    await app.send('Page.enable', {}, app.session);
+    await app.send('Page.addScriptToEvaluateOnNewDocument', { source: `document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = 'iframe{width:0!important;height:0!important}';
+      document.head.append(style);
+      setTimeout(() => style.remove(), 3000);
+    });` }, app.session);
+    await app.differences(origin + '/account', { devices: ['iphone'], sign_in: { state_file: stateFile } });
+    const measured = await app.evaluate("window.mcpSnaps.map(s => s.data.vw + '×' + s.data.vh).join()");
+    check('Waits for a preview to have a size before measuring it', measured === '375×812', measured);
   } finally {
     process.chdir(home);
     await app.close();
