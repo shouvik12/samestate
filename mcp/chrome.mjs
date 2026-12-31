@@ -61,6 +61,10 @@ export function findChrome(){
  return found;
 }
 
+// Attach to preview frames only. Pausing new targets also paused the extension's service worker, and when Chrome
+// detached it before it was resumed, it never started and no page could open.
+const FRAMES_ONLY=[{type:'iframe'}];
+
 export class Samestate{
  constructor({log=()=>{}}={}){this.log=log;this.queue=Promise.resolve();}
  // One tool call at a time: they share one app tab.
@@ -101,8 +105,9 @@ export class Samestate{
   const manifest=JSON.parse(readFileSync(join(ext,'manifest.json'),'utf8'));
   manifest.host_permissions=manifest.optional_host_permissions||['http://*/*','https://*/*'];delete manifest.optional_host_permissions;
   writeFileSync(join(ext,'manifest.json'),JSON.stringify(manifest));
-  const chrome=this.chrome=spawn(executable,[...(visible?[]:['--headless=new']),'--remote-debugging-pipe','--enable-unsafe-extension-debugging',`--user-data-dir=${join(this.temp,'profile')}`,'--no-first-run','--no-default-browser-check','--mute-audio','--hide-scrollbars',visible?'--window-size=1200,900':'--window-size=4000,2400','about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
-  chrome.stderr.on('data',()=>{});
+  // No stderr pipe: Chrome's crash handler and updater inherit it and can hold it open for minutes after Chrome exits,
+  // which kept close() waiting.
+  const chrome=this.chrome=spawn(executable,[...(visible?[]:['--headless=new']),'--remote-debugging-pipe','--enable-unsafe-extension-debugging',`--user-data-dir=${join(this.temp,'profile')}`,'--no-first-run','--no-default-browser-check','--mute-audio','--hide-scrollbars',visible?'--window-size=1200,900':'--window-size=4000,2400','about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
   let buffer='',next=0;const pending=new Map();this.events=[];
   let disconnected;
   const disconnect=error=>{
@@ -140,9 +145,11 @@ export class Samestate{
   // Each screen's page runs in its own frame process; its DevTools session is kept by frame id to read element selectors.
   this.frames=new Map();
   this.frameSetupError=null;
+  let page;
   this.events.push(message=>{
-   if(message.method==='Target.attachedToTarget'&&message.params.targetInfo.type!=='iframe'&&message.params.waitingForDebugger){
-    this.send('Runtime.runIfWaitingForDebugger',{},message.params.sessionId).catch(()=>{});
+   // Without this, a call in progress waits forever and later calls keep using the closed tab.
+   if(page&&message.method==='Target.detachedFromTarget'&&message.params.sessionId===page){
+    disconnect(Error('The Samestate Chrome window was closed. Run the tool again to open a new one.'));
    }
    if(message.method==='Target.attachedToTarget'&&message.params.targetInfo.type==='iframe'){
     const frame=message.params.sessionId;
@@ -159,9 +166,10 @@ export class Samestate{
   this.base=`chrome-extension://${id}/app.html`;
   const {targetId}=await this.send('Target.createTarget',{url:'about:blank'});
   const {sessionId}=await this.send('Target.attachToTarget',{targetId,flatten:true});
+  page=sessionId;
   if(!visible)await this.send('Emulation.setDeviceMetricsOverride',{width:4000,height:2400,deviceScaleFactor:1,mobile:false},sessionId);
   await this.send('Runtime.enable',{},sessionId);
-  await this.send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true},sessionId);
+  await this.send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true,filter:FRAMES_ONLY},sessionId);
   this.session=sessionId;
   this.log('Chrome ready with the Samestate extension '+manifest.version);
  }
@@ -192,7 +200,7 @@ export class Samestate{
   if(!entries.length)return;
   // Preview storage is partitioned by the extension's top-level page. Seed the preview itself before its scripts run.
   this.authStorageScript=`if(location.origin===${JSON.stringify(origin)}){for(const {name,value} of ${JSON.stringify(entries)})localStorage.setItem(name,value);}`;
-  await this.send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true},this.session);
+  await this.send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true,filter:FRAMES_ONLY},this.session);
  }
 
  async prepareStorageFrame(frame){

@@ -631,6 +631,9 @@ Each change has a file in [`changelogs/`](changelogs/) with the details. Commit 
 
 | Date | Commit time | Commits | Feature / Update |
 |------|-------------|---------|------------------|
+| **2026-12-31** | — | — | **Plugin saved sign-in** · Restoring a test-account session no longer leaves the extension's service worker paused, which stopped pages from opening ([details](changelogs/CHANGELOG-plugin-chrome-session.md)) |
+| **2026-12-31** | — | — | **Plugin closed window** · Closing the Samestate Chrome window during a call gives a clear error, and the next call opens a new one ([details](changelogs/CHANGELOG-plugin-chrome-session.md)) |
+| **2026-12-31** | — | — | **Plugin Chrome shutdown** · Closing or restarting the plugin's Chrome no longer waits for its crash handler or updater ([details](changelogs/CHANGELOG-plugin-chrome-session.md)) |
 | **2026-12-02** | 02:59:20 +09:00 | `8d94d59` | **App version label** · Show the release beside Samestate in both builds, synchronize it from the extension manifest, and enforce matching app, demo and plugin versions in CI ([details](changelogs/CHANGELOG-app-version-label.md)) |
 | **2026-12-02** | 02:59:20 +09:00 | `8d94d59` | **Demo comparison viewports** · Two narrated stops demonstrate independent viewport choices, view switching, and Reset viewports while preserving the user’s saved choices ([details](changelogs/CHANGELOG-demo-comparison-viewports.md)) |
 | **2026-12-02** | 02:17:59 +09:00 | `b7d7f8b` | **Compare sites viewport memory** · Keep each column's viewport after reload in the current tab, start new tabs on All devices, and reset every column with one button ([details](changelogs/CHANGELOG-compare-viewport-memory.md)) |

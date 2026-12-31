@@ -4,10 +4,11 @@
 //   node tests/mcp.mjs
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFileSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Samestate, findChrome } from '../mcp/chrome.mjs';
 
 const REPO = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = join(REPO, 'docs');
@@ -183,7 +184,8 @@ try {
     url: origin + '/account', devices: ['iphone', 'desktop'],
     sign_in: { login_url: origin + '/test-login', success_url: origin + '/account', timeout_seconds: 15 }
   });
-  check('Login URL completion signs in the separate Chrome profile', !manual.isError && text(manual).includes('`#account-only`'));
+  const signedIn = !manual.isError && text(manual).includes('`#account-only`');
+  check('Login URL completion signs in the separate Chrome profile', signedIn, signedIn ? '' : text(manual));
   const manualStorage = await tool('check_responsive', {
     url: origin + '/storage-account', devices: ['iphone', 'desktop'],
     sign_in: { login_url: origin + '/test-login', success_url: origin + '/account', timeout_seconds: 15 }
@@ -218,6 +220,44 @@ try {
   check('Cancels an active scan and restarts Chrome for the next call', /^iphone —/m.test(text(nextDevices)));
   check('Skips the queued call and sends no cancellation responses',
     queuedVisits === 0 && pending.has(queued.id) && pending.has(scan.id));
+
+  // Driven directly, so the test can look at Chrome's targets and close the tab as a person would.
+  const app = new Samestate(), home = process.cwd();
+  const chromeTargets = async () => (await app.send('Target.getTargets')).targetInfos;
+  try {
+    process.chdir(project);
+    await app.differences(origin + '/account', { devices: ['iphone'], sign_in: { state_file: stateFile } });
+    const worker = (await chromeTargets()).find(t => t.type === 'service_worker' && t.url === app.base.replace('app.html', 'background.js'));
+    check('Restoring a sign-in never pauses the extension service worker', worker?.attached === false, worker ? '' : 'service worker not found');
+    const closing = app.differences(origin + '/account', { devices: ['iphone'], sign_in: { state_file: stateFile } }).then(() => 'finished', error => error.message);
+    await new Promise(done => setTimeout(done, 700));
+    await app.send('Target.closeTarget', { targetId: (await chromeTargets()).find(t => t.type === 'page' && t.url.startsWith(app.base)).targetId });
+    const closed = await within(closing, 5000, 'A call kept waiting after its Chrome tab was closed');
+    check('Says so when the Chrome window is closed during a call', /window was closed/.test(closed), /window was closed/.test(closed) ? '' : closed);
+    const reopened = await app.differences(origin + '/account', { devices: ['iphone'], sign_in: { state_file: stateFile } }).then(result => result.findings.some(f => f.elements.includes('#account-only')), error => error.message);
+    check('The next call opens a new window and signs in again', reopened === true, reopened === true ? '' : String(reopened));
+  } finally {
+    process.chdir(home);
+    await app.close();
+  }
+
+  // Chrome's crash handler and updater can outlive it, holding the output streams they inherited. `sleep` stands in for them.
+  if (process.platform !== 'win32') {
+    const wrapper = join(project, 'chrome-with-helper'), chromePath = process.env.CHROME_PATH, lingering = new Samestate();
+    writeFileSync(wrapper, `#!/bin/sh\nsleep 15 3<&- 4>&- &\nexec '${findChrome().replaceAll("'", "'\\''")}' "$@"\n`);
+    chmodSync(wrapper, 0o755);
+    process.env.CHROME_PATH = wrapper;
+    try {
+      await lingering.listDevices();
+      const started = Date.now();
+      await lingering.close();
+      const took = Date.now() - started;
+      check('Closing Chrome does not wait for helpers that outlive it', took < 5000, took < 5000 ? '' : took + ' ms');
+    } finally {
+      if (chromePath === undefined) delete process.env.CHROME_PATH; else process.env.CHROME_PATH = chromePath;
+      await lingering.close();
+    }
+  }
 } finally {
   server.stdin.end();
   await new Promise(done => server.once('exit', done));
